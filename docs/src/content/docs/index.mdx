@@ -1,0 +1,43 @@
+---
+title: globalplasma
+description: Global (0D) models of low-temperature plasmas.
+template: splash
+hero:
+  tagline: Volume-averaged models of low-temperature plasmas, with the reaction data of the kinetic codes, from the textbook global model to the ionization region model of a HiPIMS pulse.
+  actions:
+    - text: Get started
+      link: /globalplasma/getting-started/installation/
+      icon: right-arrow
+    - text: View on GitHub
+      link: https://github.com/max-models/globalplasma
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## What it does
+
+<CardGrid>
+	<Card title="Global (0D) model" icon="open-book">
+		Balances of every species, the electron energy and the gas temperature, averaged over a chamber: reactions, Bohm losses through the walls and magnetic cusps, wall recombination, feed, pumping and beam sources. Steady states in seconds, and scans.
+	</Card>
+	<Card title="Ionization region model" icon="rocket">
+		The time-dependent model of the ionization region of a HiPIMS magnetron, with two electron groups, argon and metal species and back-attraction, fitted to a measured discharge current.
+	</Card>
+	<Card title="The data of the kinetic codes" icon="setting">
+		Rates come from plasmacoll's cross sections averaged over a Maxwellian, the data its Monte Carlo collisions use: a fluid and a kinetic model of the same plasma differ in their physics, not their data.
+	</Card>
+	<Card title="Checked against closed forms" icon="approve-check">
+		The textbook global model, attachment-detachment balance, wall recombination, and particle and energy conservation to round-off.
+	</Card>
+</CardGrid>
+
+## Start here
+
+<CardGrid>
+	<LinkCard title="Installation" href="/globalplasma/getting-started/installation/" description="Create an environment and install the package." />
+	<LinkCard title="Quickstart" href="/globalplasma/getting-started/quickstart/" description="A global model of an argon discharge in a few lines." />
+	<LinkCard title="Examples" href="/globalplasma/examples/" description="Executed notebooks and complete scripts." />
+	<LinkCard title="API reference" href="/globalplasma/api/globalplasma/" description="Generated from the docstrings." />
+</CardGrid>
