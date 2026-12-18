@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from plasma_params.units import convert_units, to_unit, unit_metadata
 from plasmacoll.constants import ATOMIC_MASS, ELECTRON_MASS
-from plasmacoll.units import convert_units, to_unit, unit_metadata
 
 __all__ = ["ELECTRON", "Species"]
 

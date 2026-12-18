@@ -70,6 +70,13 @@ from dataclasses import dataclass, field
 import numpy as np
 import xarray as xr
 from methodcard import Rule, method
+from plasma_params.units import (
+    convert_units,
+    to_array,
+    to_unit,
+    unit_field,
+    unit_metadata,
+)
 from plasmacoll.constants import (
     BOLTZMANN,
     ELECTRON_MASS,
@@ -85,7 +92,6 @@ from plasmacoll.surfaces import (
     sputter_yield,
     surface_yield,
 )
-from plasmacoll.units import convert_units, to_array, to_unit, unit_field, unit_metadata
 from scipy.interpolate import PchipInterpolator
 from scipy.optimize import brentq
 from scipy.special import exp1

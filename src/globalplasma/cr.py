@@ -29,9 +29,9 @@ from typing import Any
 
 import numpy as np
 from methodcard import method
+from plasma_params.units import to_unit
 from plasmacoll.constants import ATOMIC_MASS, ELECTRON_MASS
 from plasmacoll.hydrogen_elastic import ELASTIC_FITS
-from plasmacoll.units import to_unit
 
 from globalplasma.reactions import Reaction
 

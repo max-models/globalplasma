@@ -118,10 +118,10 @@ from typing import Any, cast
 import numpy as np
 import xarray as xr
 from methodcard import method
+from plasma_params.units import convert_units, to_array, to_unit, unit_field
 from plasmacoll.constants import BOLTZMANN, ELECTRON_MASS, ELEMENTARY_CHARGE
 from plasmacoll.datasets import variable
 from plasmacoll.surfaces import SurfaceYield, surface_yield
-from plasmacoll.units import convert_units, to_array, to_unit, unit_field
 from scipy.integrate import solve_ivp
 from scipy.optimize import least_squares
 from scope_profiler import profile

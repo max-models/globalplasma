@@ -44,9 +44,15 @@ from typing import Any
 import numpy as np
 import xarray as xr
 from methodcard import Rule, method
+from plasma_params.units import (
+    convert_units,
+    to_array,
+    to_unit,
+    unit_field,
+    unit_metadata,
+)
 from plasmacoll.constants import BOLTZMANN, ELECTRON_MASS, ELEMENTARY_CHARGE
 from plasmacoll.datasets import variable
-from plasmacoll.units import convert_units, to_array, to_unit, unit_field, unit_metadata
 from scipy.integrate import solve_ivp
 from scipy.optimize import root
 from scope_profiler import profile

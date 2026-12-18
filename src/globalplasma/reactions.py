@@ -22,9 +22,9 @@ from dataclasses import dataclass, field
 
 import numpy as np
 from methodcard import Rule, method
+from plasma_params.units import convert_units, to_unit, unit_field
 from plasmacoll import CollisionProcess, CrossSection, RateTable
 from plasmacoll.constants import ELECTRON_MASS
-from plasmacoll.units import convert_units, to_unit, unit_field
 
 __all__ = ["TEMPERATURES", "Reaction"]
 
