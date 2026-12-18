@@ -63,10 +63,10 @@ from typing import Any, Literal
 import numpy as np
 import xarray as xr
 from methodcard import Rule, method
+from plasma_params.units import convert_units, to_unit, unit_field, unit_metadata
 from plasmacoll import CrossSection
 from plasmacoll.constants import ATOMIC_MASS, ELECTRON_MASS, ELEMENTARY_CHARGE
 from plasmacoll.datasets import variable
-from plasmacoll.units import convert_units, to_unit, unit_field, unit_metadata
 from scipy.constants import mu_0 as MU_0
 from scipy.special import ellipe, ellipk, jve
 

@@ -25,6 +25,7 @@ classifiers = [
 dependencies = [
   "methodcard",
   "numpy",
+  "plasma-params",
   "plasmacoll[xarray]>=0.6.0",
   "scipy",
   "scope-profiler>=0.9.0",
@@ -102,5 +103,6 @@ report.show_missing = true
 methodcard = { git = "https://github.com/max-models/methodcard", branch = "devel" }
 opencr = { git = "https://github.com/max-models/opencr", branch = "devel" }
 plasma-plots = { git = "https://github.com/max-models/plasma-plots", branch = "devel" }
+plasma-params = { git = "https://github.com/max-models/plasma-params", branch = "devel" }
 plasmacoll = { git = "https://github.com/max-models/plasmacoll", branch = "devel" }
 scope-profiler = { git = "https://github.com/max-models/scope-profiler", branch = "devel" }
