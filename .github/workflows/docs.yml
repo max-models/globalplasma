@@ -28,6 +28,7 @@ jobs:
       smoke-paths: |
         getting-started/installation/index.html
         examples/index.html
+        examples/setup/index.html
         examples/global-model/index.html
         examples/ionization-region/index.html
         example-scripts/index.html
