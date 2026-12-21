@@ -4,6 +4,7 @@ description: A global model of an argon discharge with globalplasma.
 ---
 
 First, ensure that `globalplasma` is [installed](/globalplasma/getting-started/installation/).
+The executed form of this quickstart is the [Minimal setup](/globalplasma/examples/setup/) notebook.
 
 ## A global model
 
