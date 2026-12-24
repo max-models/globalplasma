@@ -9,8 +9,15 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - The units helpers now come from the plasma-params package (`plasma_params.units`).
 
+### Fixed
+
+- `GlobalModel.steady_state` no longer calls a state unconverged when round-off stops the root
+  finder at the root: the residual decides, and the better of the two end points is returned.
+
 ### Added
 
+- A live demo in the docs: the 0D magnetron in the browser, with sliders for the current and the
+  pressure, and a CI check that the package runs in Pyodide.
 - First version: the grid-free models of the former carafe package (reactions, species,
   `GlobalModel`, `RFDriver`, `Magnetron`, `IonizationRegion`, the neutralizer and the OpenCR
   reaction sets), with their tests, examples and docs.

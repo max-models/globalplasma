@@ -436,3 +436,12 @@ def test_the_materials_take_their_target_data_from_plasmacoll() -> None:
     assert MATERIALS["Au"].sputter_yield("Ar+", YIELD_ANCHOR_ENERGY) == pytest.approx(
         2.4
     )
+
+
+def test_a_root_finder_stopped_by_round_off_still_gives_a_converged_state() -> None:
+    """The end point of the root finder counts by its residual, not by its flag."""
+    device = Magnetron(pressure=0.5, wind_efficiency=0.3)
+    currents = np.geomspace(0.1, 50.0, 8)[:5]
+    for voltage in (580.0, 582.0, 584.62, 586.0, 590.0):
+        for current in currents:
+            assert device.steady_state(current, voltage).converged
