@@ -8,6 +8,8 @@ format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - The units helpers now come from the plasma-params package (`plasma_params.units`).
+- `GlobalModel` refuses a reaction that does not conserve charge, which gave a wrong electron
+  density without a word.
 
 ### Fixed
 

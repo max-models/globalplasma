@@ -470,7 +470,9 @@ class GlobalModel:
 
     Attributes:
         species: Every species, the electrons (named ``"e"``) included.
-        reactions: The volume reactions.
+        reactions: The volume reactions. Each one conserves charge: the electron
+            density follows from the ions, so a missing or extra charge would
+            only show as a wrong density. A source may add net charge.
         chamber: Volume, walls and confinement.
         power: Power absorbed by the electrons in W, or a function of the time in
             s, ``power(t)``, for `GlobalModel.evolve` (a steady state is
@@ -530,6 +532,15 @@ class GlobalModel:
 
         for reaction in self.reactions:
             check(reaction.name, [*reaction.reactants, *reaction.products])
+            before = sum(self._by_name[name].charge for name in reaction.reactants)
+            after = sum(self._by_name[name].charge for name in reaction.products)
+            if before != after:
+                equation = f"{' + '.join(reaction.reactants)} -> {' + '.join(reaction.products)}"
+                label = "" if reaction.name == equation else f"{reaction.name}: "
+                raise ValueError(
+                    f"{label}{equation} does not conserve charge: {before:+d} e before, "
+                    f"{after:+d} e after"
+                )
         for source in self.sources:
             check(source.name, [*source.changes, *source.per])
         for wall in self.wall_reactions:

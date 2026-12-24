@@ -248,3 +248,46 @@ def test_bad_models_are_refused() -> None:
         GlobalModel([ELECTRON, AR, AR_ION], [], CHAMBER, fixed={"e": 1e16})
     with pytest.raises(ValueError, match="elastic"):
         Reaction(("e", "Ar"), ("e",), 1.0, elastic_mass=1e-26)
+
+
+@pytest.mark.parametrize(
+    ("products", "name", "message"),
+    [
+        (
+            ("e", "e", "Ar+", "Ar+"),
+            "",
+            r"^e \+ Ar -> e \+ e \+ Ar\+ \+ Ar\+ does not .* -1 e before, \+0 e after",
+        ),
+        # right in the ion balance, but the electrons are left out
+        (("Ar+",), "", r"^e \+ Ar -> Ar\+ does not .* -1 e before, \+1 e after"),
+        (("Ar+",), "ionization", r"^ionization: e \+ Ar -> Ar\+ does not"),
+    ],
+)
+def test_a_reaction_that_does_not_conserve_charge_is_refused(
+    products, name, message
+) -> None:
+    wrong = Reaction(("e", "Ar"), products, 1.0e-16, name=name)
+    with pytest.raises(ValueError, match=message):
+        argon(reactions=[ionization(), wrong])
+
+
+def test_balanced_reactions_and_sources_with_net_charge_are_accepted() -> None:
+    species = [
+        ELECTRON,
+        AR,
+        AR_ION,
+        Species.atomic("Ar++", 39.948, 2),
+        Species.atomic("H2", 2.016),
+        Species.atomic("H", 1.008),
+        Species.atomic("H-", 1.008, -1),
+    ]
+    reactions = [
+        Reaction(("e", "Ar"), ("e", "Ar"), 1.0e-13, elastic_mass=AR.mass),
+        Reaction(("Ar",), (), 10.0),  # a flow out of the chamber
+        Reaction(("e", "H2"), ("H", "H-"), 1.0e-17),
+        Reaction(("e", "Ar+"), ("e", "e", "Ar++"), 1.0e-15),
+        Reaction(("Ar++", "Ar"), ("Ar+", "Ar+"), 1.0e-16, temperature="gas"),
+    ]
+    stripping = VolumeSource({"e": 1}, 1.0e19)
+    model = argon(species=species, reactions=reactions, sources=[stripping])
+    assert list(model.reactions) == reactions
