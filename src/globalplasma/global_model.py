@@ -847,8 +847,15 @@ class GlobalModel:
             events=settled,
         )
         polished = root(self._derivative, run.y[:, -1], method="hybr", tol=1e-13)
-        state = polished.x if polished.success else run.y[:, -1]
-        residual = float(np.max(np.abs(self._derivative(state))))
+        # the root finder also reports a failure when round-off keeps it from its tolerance
+        # at the root itself, so the residuals decide, not its flag
+        residual, state = min(
+            (
+                (float(np.max(np.abs(self._derivative(y)))), y)
+                for y in (run.y[:, -1], polished.x)
+            ),
+            key=lambda pair: pair[0] if np.isfinite(pair[0]) else np.inf,
+        )
         converged = bool(residual < tolerance * self._scale(state))
         return self.evaluate(state, converged=converged)
 

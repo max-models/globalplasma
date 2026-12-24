@@ -1,0 +1,59 @@
+---
+title: Live demo
+description: Density, electron temperature and voltage of a 0D magnetron, solved in your browser.
+---
+
+import PyodideDemo from '@max-models/maxpages/components/PyodideDemo.astro';
+import code from '../../../components/magnetron_demo.py?raw';
+
+This page runs globalplasma in your browser with [Pyodide](https://pyodide.org) (Python compiled
+to WebAssembly): nothing is installed and nothing is sent to a server. Move the sliders to solve
+the magnetron again.
+
+<PyodideDemo
+	code={code}
+	controls={[
+		{ name: 'current', label: 'Discharge current <i>I</i><sub>D</sub>', min: -1, max: 1.69897, value: 2, log: true, unit: 'A' },
+		{ name: 'pressure', label: 'Argon pressure', min: 0.2, max: 5, step: 0.1, value: 1, unit: 'Pa' },
+	]}
+	captions={[
+		'Electron density in the ionization region against the discharge current; the large dot marks the chosen current.',
+		'Electron temperature.',
+		'The voltage at which the model carries the current.',
+	]}
+	aspect={2}
+/>
+
+The same curves of the voltage, drawn beforehand:
+
+![Voltage against the discharge current from 0.1 to 50 A at 0.2, 1 and 5 Pa: between about 580 and 800 V, higher at 5 Pa; the curve at 0.2 Pa ends before 50 A.](../../../assets/magnetron-demo.svg)
+
+The model is `Magnetron`: the ionization region above a titanium target as one well-mixed volume,
+with the balances of argon, titanium, their ions and the electron energy. The secondary electrons
+heat the plasma with a share of the power, and the ions leave to the target and the sides at the
+Bohm speed.
+
+- **Voltage.** `Magnetron` takes the current and the voltage, and returns its own ion current to
+  the target. The demo looks for the voltage at which both currents agree. The energy at which the
+  ions sputter stays at 400 eV: it does not follow the voltage.
+- **No steady state.** At low pressure and high current the argon of the region is used up. More
+  voltage then only heats the electrons, and no voltage carries the current: the curves end there,
+  and the page says so.
+- **Not a real characteristic.** Here the voltage mostly falls with the current and rises with the
+  pressure. A real dc magnetron does the opposite. The model fixes the share of the secondary
+  electron energy that heats the plasma and leaves out the sheath and the electron confinement,
+  so read the voltage as what the power balance asks for.
+- **Not data.** The secondary electron yields, the geometry and the sputter wind (0.3 argon atoms
+  pushed out per sputtered atom) are placeholders. The numbers belong to no real
+  device.
+
+One state as a script:
+
+```python
+from globalplasma import Magnetron
+
+magnetron = Magnetron(pressure=1.0, wind_efficiency=0.3)
+state = magnetron.steady_state(current=2.0, voltage=600.0)
+print(state.densities["e"], state.electron_temperature)  # m^-3, eV
+print(magnetron.target_currents(state)["I_D"])  # A, close to 2
+```

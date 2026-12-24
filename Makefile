@@ -5,7 +5,7 @@ NOTEBOOKS = cd docs && $(DOCS_ENV) npx starlight-notebooks
 DOCS_ENV = DOCS_PYTHON=$(shell $(PYTHON) -c "import sys; print(sys.executable)")
 FORCE ?=
 
-.PHONY: help install test lint readme readme-check docs-install docs-notebooks docs-examples docs-dev docs-build docs-preview docs-clean
+.PHONY: help install test lint readme readme-check docs-install docs-notebooks docs-examples docs-demo-figure docs-dev docs-build docs-preview docs-clean
 
 help:  ## list the targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -38,6 +38,9 @@ docs-notebooks:  ## execute the changed notebooks and convert all of them (FORCE
 
 docs-examples:  ## run the example scripts and generate pages with their plots
 	$(PYTHON) docs/tools/examples.py
+
+docs-demo-figure:  ## redraw the still figure of the live demo (docs/src/assets/magnetron-demo.svg)
+	$(PYTHON) docs/magnetron_figure.py
 
 docs-dev:  ## live preview at http://localhost:4321/globalplasma/
 	$(NOTEBOOKS) convert
