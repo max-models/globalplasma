@@ -74,17 +74,17 @@ for name, (driver, paper) in cases.items():
 
 # 3. against the absorbed power
 powers = np.geomspace(5.0e3, 100.0e3, 12)
-fig, (left, right) = plt.subplots(1, 2, figsize=(9, 3.6))
+fig, (top, bottom) = plt.subplots(2, 1, figsize=(6.4, 7), sharex=True)
 for name, driver in (("BUG", bug), ("ELISE driver", elise)):
     for frequency, style in ((1.0e6, "-"), (2.0e6, "--")):
         scan = dataclasses.replace(driver, frequency=frequency).scan("power", powers)
         label = f"{name}, {frequency / 1e6:.0f} MHz"
-        left.plot(powers / 1e3, [s.efficiency for s in scan], style, label=label)
-        right.plot(powers / 1e3, [s.coil_current for s in scan], style, label=label)
-left.plot([25], [0.55], "ko", label="Zielke et al., BUG")
-right.plot([25], [263], "ko")
-left.set(xlabel="absorbed power [kW]", ylabel=r"efficiency $\eta$", ylim=(0, 1))
-right.set(xlabel="absorbed power [kW]", ylabel="coil current amplitude [A]")
-left.legend(fontsize=8)
+        top.plot(powers / 1e3, [s.efficiency for s in scan], style, label=label)
+        bottom.plot(powers / 1e3, [s.coil_current for s in scan], style, label=label)
+top.plot([25], [0.55], "ko", label="Zielke et al., BUG")
+bottom.plot([25], [263], "ko")
+top.set(ylabel=r"efficiency $\eta$", ylim=(0, 1))
+bottom.set(xlabel="absorbed power [kW]", ylabel="coil current amplitude [A]")
+top.legend(fontsize=8)
 fig.suptitle("0D driver, H2 at 0.3 Pa, placeholder rates, R_net = 0.6 Ohm")
 fig.tight_layout()

@@ -44,7 +44,7 @@ gas = result.density.sel(species="D2") + result.density.sel(species="D")
 ionization = 100 * electrons / (electrons + gas)
 ionization.attrs.update(long_name="ionization degree", units="%")
 
-with plasma_plots.figure(1, 3, figsize=(13, 3.8)) as fig:
+with plasma_plots.figure(3, 1, figsize=(6.4, 10.5)) as fig:
     result.neutral_fraction.plasma.plot.profiles(
         x="gas_inflow", over="case", logx=True, ax=fig[0]
     )
