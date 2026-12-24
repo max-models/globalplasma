@@ -74,7 +74,7 @@ gas = flow.density.sel(species="D2") + flow.density.sel(species="D")
 ionization = 100 * electrons / (electrons + gas)
 ionization.attrs.update(long_name="ionization degree", units="%")
 
-with plasma_plots.figure(1, 3, figsize=(13, 3.8)) as fig:
+with plasma_plots.figure(3, 1, figsize=(6.4, 10.5)) as fig:
     ax = fig[0]
     ax.plot(knudsen.position, knudsen.density, label="Knudsen diffusion")
     if npt is not None:
@@ -97,11 +97,13 @@ with plasma_plots.figure(1, 3, figsize=(13, 3.8)) as fig:
     ax.set_title("against the line density: one curve")
     ax.legend()
 
-with plasma_plots.figure(1, 2, figsize=(9, 3.6)) as fig:
+with plasma_plots.figure(2, 1, figsize=(6.4, 7), sharex=True) as fig:
     ionization.plasma.plot.profiles(x="gas_inflow", over="case", logx=True, ax=fig[0])
     flow.plasma_potential.plasma.plot.profiles(
         x="gas_inflow", over="case", logx=True, ax=fig[1]
     )
+    for ax in fig:
+        ax.label_outer()
 
 # -- the beam current, at the flow of the best neutral fraction with the profile -------
 profiled = flow.sel(case="Knudsen profile")
@@ -120,7 +122,7 @@ print(f"best flow with the profile {best:.3g} molecules/s")
 for i, row in zip(currents, current.neutral_fraction.values, strict=True):
     print(f"  {i:5.1f} A: neutral fraction {row:.4f}")
 
-with plasma_plots.figure(1, 3, figsize=(13, 3.6)) as fig:
+with plasma_plots.figure(3, 1, figsize=(6.4, 9.5), sharex=True) as fig:
     panels = [
         (current.neutral_fraction, "neutral fraction at the exit"),
         (current.density.sel(species="e"), "electron density [m$^{-3}$]"),
@@ -132,11 +134,12 @@ with plasma_plots.figure(1, 3, figsize=(13, 3.6)) as fig:
         ax.minorticks_off()
         ax.set_xlabel("beam current [A]")
         ax.set_ylabel(label)
+        ax.label_outer()
 
 # -- along the channel: every slice in its own gas and beam ----------------------------
 result = channel.solve()
 local = channel.local_plasma(result, points=13)
-with plasma_plots.figure(1, 3, figsize=(13, 3.6)) as fig:
+with plasma_plots.figure(3, 1, figsize=(6.4, 10), sharex=True) as fig:
     result.to_dataset().fraction.plasma.plot.profiles(
         x="position", over="state", title="charge states", ax=fig[0]
     )
@@ -152,3 +155,5 @@ with plasma_plots.figure(1, 3, figsize=(13, 3.6)) as fig:
     ax.set_xlabel("position along the channel [m]")
     ax.set_ylabel("plasma potential [V]")
     ax.legend()
+    for ax in fig:
+        ax.label_outer()

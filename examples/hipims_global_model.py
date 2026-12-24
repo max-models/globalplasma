@@ -43,18 +43,30 @@ dc = xr.concat(scans, dim="material", join="outer").assign_coords(
     material=["Ti", "Cr", "Mo"]
 )
 
-diagnostics = (
-    ("rarefaction", False),
-    ("metal_to_argon", True),
-    ("metal_ion_fraction", False),
-    ("self_sputtering_share", False),
-    ("electron_density", True),
-)
-with plasma_plots.figure(2, 3, title="dc magnetron, argon at 1 Pa") as fig:
-    for k, (name, logy) in enumerate(diagnostics):
-        dc[name].plasma.plot.profiles(
-            x="current", over="material", logx=True, logy=logy, ax=fig[k]
-        )
+diagnostics = {
+    "densities": {
+        "rarefaction": False,
+        "metal_to_argon": True,
+        "electron_density": True,
+    },
+    "ion flux to the target": {
+        "metal_ion_fraction": False,
+        "self_sputtering_share": False,
+    },
+}
+for part, names in diagnostics.items():
+    with plasma_plots.figure(
+        len(names),
+        1,
+        figsize=(6.4, 0.5 + 3.4 * len(names)),
+        sharex=True,
+        title=f"dc magnetron, argon at 1 Pa: {part}",
+    ) as fig:
+        for ax, (name, logy) in zip(fig, names.items(), strict=True):
+            dc[name].plasma.plot.profiles(
+                x="current", over="material", logx=True, logy=logy, ax=ax
+            )
+            ax.label_outer()
 
 titanium = Magnetron(wind_efficiency=0.3).calibrate_heating(2.0, voltage(2.0))
 pulse = titanium.pulse(
@@ -67,7 +79,9 @@ print(
     f"I_D = {float(end.I_D):.0f} A, argon at {float(end.rarefaction):.2f} of the "
     f"filling density, metal ion flux fraction {float(end.metal_ion_fraction):.2f}"
 )
-with plasma_plots.figure(2, 2, title="Ti, 100 A for 100 us every ms") as fig:
+with plasma_plots.figure(
+    4, 1, figsize=(6.4, 11.5), sharex=True, title="Ti, 100 A for 100 us every ms"
+) as fig:
     pulse.I_D.plasma.plot.timeseries(logy=True, title="discharge current", ax=fig[0])
     pulse.density.sel(species="e").plasma.plot.timeseries(
         logy=True, title="electron density", ax=fig[1]
@@ -78,3 +92,7 @@ with plasma_plots.figure(2, 2, title="Ti, 100 A for 100 us every ms") as fig:
     pulse.metal_ion_fraction.plasma.plot.timeseries(
         logy=False, title="metal share of the ion flux", ax=fig[3]
     )
+    fig[2].set_ylabel("argon density ratio")
+    fig[3].set_ylabel("metal share")
+    for ax in fig:
+        ax.label_outer()

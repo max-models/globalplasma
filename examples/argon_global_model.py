@@ -74,7 +74,9 @@ for chamber in chambers.values():
     scans.append(stack(states, "pressure", pressures, units="Pa"))
 result = xr.concat(scans, dim="case").assign_coords(case=list(chambers))
 
-with plasma_plots.figure(1, 2, title="Argon, 500 W absorbed") as fig:
+with plasma_plots.figure(
+    2, 1, figsize=(6.4, 7.5), sharex=True, title="Argon, 500 W absorbed"
+) as fig:
     result.electron_temperature.plasma.plot.profiles(
         x="pressure", over="case", logx=True, ax=fig[0]
     )
@@ -86,3 +88,5 @@ with plasma_plots.figure(1, 2, title="Argon, 500 W absorbed") as fig:
         title="electron density",
         ax=fig[1],
     )
+    for ax in fig:
+        ax.label_outer()
