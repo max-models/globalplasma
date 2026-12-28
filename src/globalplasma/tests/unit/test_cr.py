@@ -22,6 +22,7 @@ def reactions():
     return {r.name: r for r in opencr_hydrogen_reactions(1e17, n_max=8)}
 
 
+@pytest.mark.slow
 def test_rates_are_positive_and_follow_the_table(reactions) -> None:
     t = np.array([1.0, 5.0, 30.0])
     for reaction in reactions.values():
@@ -61,6 +62,7 @@ def test_against_the_placeholders(reactions) -> None:
         assert 0.1 < ratio < 10.0
 
 
+@pytest.mark.slow
 def test_driver_solves() -> None:
     driver = hydrogen_driver(1e17)
     state = driver.solve(20e3)
@@ -69,6 +71,7 @@ def test_driver_solves() -> None:
     assert state.plasma.densities["e"] > 1e16
 
 
+@pytest.mark.slow
 def test_deuterium_neutralizer() -> None:
     from globalplasma.cr import deuterium_neutralizer
 
