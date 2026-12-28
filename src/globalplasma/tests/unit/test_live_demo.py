@@ -45,6 +45,7 @@ def test_the_demo_shows_the_state_of_the_magnetron(demo, current, pressure) -> N
     assert marked == pytest.approx([density, te, numbers["Voltage (V)"]], rel=1e-5)
 
 
+@pytest.mark.slow
 @pytest.mark.parametrize("pressure", [0.2, 5.0])
 @pytest.mark.parametrize("current", [0.1, 50.0])
 def test_the_corners_of_the_sliders(demo, current, pressure) -> None:
@@ -62,6 +63,7 @@ def test_the_corners_of_the_sliders(demo, current, pressure) -> None:
         assert all(len(figure["data"]) == 2 for figure in result["figure"])
 
 
+@pytest.mark.slow
 def test_the_curve_ends_only_where_the_current_is_out_of_reach(demo) -> None:
     for pressure in (0.5, 3.0, 5.0):
         carried = demo.curve(pressure)[0]

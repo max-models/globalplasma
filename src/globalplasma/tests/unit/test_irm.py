@@ -253,6 +253,7 @@ def test_without_sputtering_the_metal_plays_no_part() -> None:
     np.testing.assert_allclose(base.Te, faster.Te, rtol=1e-4)
 
 
+@pytest.mark.slow
 def test_the_fit_recovers_the_parameters_of_synthetic_data() -> None:
     # a discharge driven by the voltage alone: its current is a waveform that the
     # region with these parameters reproduces exactly when driven by it
@@ -445,6 +446,7 @@ def test_the_copper_case_ships_with_the_examples() -> None:
     assert case.current.max() == pytest.approx(20.0, rel=0.05)
 
 
+@pytest.mark.slow
 def test_a_case_fits_its_pulse(tmp_path: Path) -> None:
     true = IonizationRegion(back_attraction=0.5, voltage_fraction=0.18, pulse_end=10e-6)
     times = np.linspace(0.0, 15.0e-6, 31)

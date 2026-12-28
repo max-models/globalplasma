@@ -185,6 +185,7 @@ def test_the_sputter_wind_is_what_rarefies_the_gas() -> None:
     assert windy.densities["Ar"] < 0.9 * quiet.densities["Ar"]
 
 
+@pytest.mark.slow
 def test_the_heating_fraction_is_calibrated_to_a_measured_current() -> None:
     magnetron = Magnetron(wind_efficiency=0.3)
     fitted = magnetron.calibrate_heating(2.0, 500.0)
@@ -195,6 +196,7 @@ def test_the_heating_fraction_is_calibrated_to_a_measured_current() -> None:
         magnetron.calibrate_heating(1.0e6, 500.0)
 
 
+@pytest.mark.slow
 def test_a_pulse_reaches_a_periodic_state() -> None:
     magnetron = Magnetron(wind_efficiency=0.3).calibrate_heating(2.0, 500.0)
     data = magnetron.pulse(
@@ -225,6 +227,7 @@ def _first_state(magnetron: Magnetron, data) -> dict[str, float]:
     return {**densities, "Te": float(start.electron_temperature)}
 
 
+@pytest.mark.slow
 def test_a_pulse_restarted_from_its_periodic_state_stays_periodic() -> None:
     magnetron = Magnetron(wind_efficiency=0.3).calibrate_heating(2.0, 500.0)
     kwargs = {"periods": 12, "points": 40, "tolerance": 1.0e-4}
@@ -438,6 +441,7 @@ def test_the_materials_take_their_target_data_from_plasmacoll() -> None:
     )
 
 
+@pytest.mark.slow
 def test_a_root_finder_stopped_by_round_off_still_gives_a_converged_state() -> None:
     """The end point of the root finder counts by its residual, not by its flag."""
     device = Magnetron(pressure=0.5, wind_efficiency=0.3)
